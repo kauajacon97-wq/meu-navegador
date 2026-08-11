@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Navegador</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#080a0f;color:white}
+header{padding:15px;background:#111722;display:flex;gap:8px;align-items:center}
+.logo{font-weight:bold}
+input{flex:1;padding:12px;border-radius:20px;border:1px solid #303949;background:#080c13;color:white}
+button{padding:11px 15px;border:0;border-radius:8px;background:#704cff;color:white}
+main{max-width:900px;margin:auto;padding:50px 20px}
+h1{text-align:center;font-size:40px}
+p{text-align:center;color:#8993a5}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:40px}
+.card{background:#111620;border:1px solid #252e3c;padding:20px;border-radius:14px}
+.card button{margin-top:10px}
+@media(max-width:700px){.cards{grid-template-columns:1fr}header{flex-wrap:wrap}}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">◆ MEU NAVEGADOR</div>
+<input id="url" placeholder="Digite um endereço...">
+<button onclick="abrir()">Ir</button>
+</header>
+
+<main>
+<h1>Bem-vindo 👋</h1>
+<p>Seu navegador, seus projetos.</p>
+
+<div class="cards">
+<div class="card">
+<h2>🎮 Meus Jogos</h2>
+<p>Área para seus projetos de jogos.</p>
+<button onclick="alert('Área de jogos')">Abrir</button>
+</div>
+
+<div class="card">
+<h2>💼 Meus Negócios</h2>
+<p>Organize seus negócios e projetos.</p>
+<button onclick="alert('Área de negócios')">Abrir</button>
+</div>
+
+<div class="card">
+<h2>⚙️ Configurações</h2>
+<p>Personalize seu navegador.</p>
+<button onclick="alert('Configurações')">Abrir</button>
+</div>
+</div>
+</main>
+
+<script>
+function abrir(){
+ let endereco=document.getElementById("url").value.trim();
+ if(!endereco)return;
+ if(!endereco.startsWith("http://") &&
+    !endereco.startsWith("https://")){
+   endereco="https://"+endereco;
+ }
+ window.open(endereco,"_blank");
+}
+</script>
+
+</body>
+  </html>
